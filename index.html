@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LastingLight — Preserve Your Wisdom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Particle Canvas (global) -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Door open flash overlay -->
+  <div class="door-open-overlay" id="door-overlay"></div>
+
+  <!-- Star tooltip -->
+  <div class="star-tooltip" id="star-tooltip">
+    <div class="star-tooltip-cat"  id="tooltip-cat"></div>
+    <div class="star-tooltip-text" id="tooltip-text"></div>
+  </div>
+
+  <!-- ══ SCREEN 1: THE VOID ══════════════════════════════════════ -->
+  <div class="screen active" id="screen-void">
+    <div class="void-title">
+      <h1>LastingLight</h1>
+      <p>Preserve what matters</p>
+    </div>
+
+    <div class="door-wrap" id="door-btn" role="button" tabindex="0" aria-label="Enter the door to begin">
+      <div class="door-outer">
+        <div class="door-frame">
+          <div class="door-hinge"></div>
+          <div class="door-hinge"></div>
+          <div class="door-hinge"></div>
+          <div class="door-keyhole">
+            <div class="door-keyhole-circle"></div>
+            <div class="door-keyhole-slot"></div>
+          </div>
+          <div class="door-light-seam"></div>
+        </div>
+      </div>
+      <div class="void-prompt">Touch The Door</div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 2: LEGACY KEEPER ═════════════════════════════════ -->
+  <div class="screen" id="screen-interview">
+    <div class="interview-container">
+      <div class="keeper-avatar">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="6"   stroke="#F5C842" stroke-width="1" opacity="0.8"/>
+          <circle cx="16" cy="16" r="2"   fill="#F5C842"   opacity="0.9"/>
+          <line x1="16" y1="4"  x2="16" y2="8"  stroke="#F5C84260" stroke-width="1"/>
+          <line x1="16" y1="24" x2="16" y2="28" stroke="#F5C84260" stroke-width="1"/>
+          <line x1="4"  y1="16" x2="8"  y2="16" stroke="#F5C84260" stroke-width="1"/>
+          <line x1="24" y1="16" x2="28" y2="16" stroke="#F5C84260" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="keeper-label">Legacy Keeper · Interview Session</div>
+
+      <div class="question-card">
+        <div class="question-category" id="q-category">—</div>
+        <div class="question-text"     id="q-text"></div>
+      </div>
+
+      <div class="answer-area">
+        <textarea class="answer-textarea" id="answer-textarea"
+          placeholder="Share your truth here…" rows="5"></textarea>
+      </div>
+
+      <div class="interview-nav">
+        <div class="progress-dots" id="progress-dots"></div>
+        <button class="btn-next" id="btn-next">
+          Continue
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="#F5C842" stroke-width="1.2"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 3: WISDOM EXTRACTION ════════════════════════════ -->
+  <div class="screen" id="screen-extraction">
+    <div class="extraction-container">
+      <div class="extraction-label">Processing your legacy</div>
+      <div class="dna-visual">
+        <div class="dna-ring"></div>
+        <div class="dna-ring"></div>
+        <div class="dna-ring"></div>
+        <div class="dna-core"></div>
+      </div>
+      <div class="extraction-steps" id="extraction-steps">
+        <div class="extraction-step" data-step="0">
+          <div class="step-icon">
+            <svg viewBox="0 0 14 14" fill="none">
+              <circle cx="7" cy="7" r="3" stroke="#F5C842"/>
+            </svg>
+          </div>
+          <div class="step-text">Analyzing Experiences</div>
+          <div class="step-bar"></div>
+        </div>
+        <div class="extraction-step" data-step="1">
+          <div class="step-icon">
+            <svg viewBox="0 0 14 14" fill="none">
+              <path d="M2 7l3 3 7-6" stroke="#F5C842" stroke-width="1.2"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="step-text">Extracting Core Values</div>
+          <div class="step-bar"></div>
+        </div>
+        <div class="extraction-step" data-step="2">
+          <div class="step-icon">
+            <svg viewBox="0 0 14 14" fill="none">
+              <path d="M7 2v10M2 7h10" stroke="#F5C842" stroke-width="1.2"
+                    stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="step-text">Understanding Decisions</div>
+          <div class="step-bar"></div>
+        </div>
+        <div class="extraction-step" data-step="3">
+          <div class="step-icon">
+            <svg viewBox="0 0 14 14" fill="none">
+              <polygon points="7,2 9,6 13,6 10,9 11,13 7,10 3,13 4,9 1,6 5,6"
+                       stroke="#F5C842" stroke-width="1" fill="none"/>
+            </svg>
+          </div>
+          <div class="step-text">Creating Wisdom DNA</div>
+          <div class="step-bar"></div>
+        </div>
+        <div class="extraction-step" data-step="4">
+          <div class="step-icon">
+            <svg viewBox="0 0 14 14" fill="none">
+              <circle cx="7" cy="7" r="5" stroke="#F5C842"/>
+              <circle cx="7" cy="7" r="2" fill="#F5C842" opacity="0.7"/>
+            </svg>
+          </div>
+          <div class="step-text">Mapping Your Constellation</div>
+          <div class="step-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 4: WISDOM CONSTELLATION ═════════════════════════ -->
+  <div class="screen" id="screen-constellation">
+    <div class="constellation-header">
+      <h2>Your Wisdom Constellation</h2>
+      <p>Touch a star to reveal its wisdom</p>
+    </div>
+    <canvas id="constellation-canvas"></canvas>
+    <div class="constellation-footer">
+      <button class="btn-next" id="btn-constellation-next">
+        Awaken My Legacy
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="#F5C842" stroke-width="1.2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 5: LEGACY AWAKENING ═════════════════════════════ -->
+  <div class="screen" id="screen-awakening">
+    <div class="awakening-container">
+      <div class="awakening-glyph">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="45" stroke="#F5C842" stroke-width="0.5"
+                  stroke-dasharray="4 6" opacity="0.4"/>
+          <circle cx="50" cy="50" r="35" stroke="#E8935A" stroke-width="0.5" opacity="0.3"/>
+          <polygon points="50,20 56,38 76,38 61,50 67,68 50,56 33,68 39,50 24,38 44,38"
+                   stroke="#F5C842" stroke-width="1" fill="none" opacity="0.9"/>
+          <circle cx="50" cy="50" r="3" fill="#F5C842" opacity="0.9"/>
+        </svg>
+      </div>
+
+      <div class="awakening-eyebrow reveal-up">Preservation Complete</div>
+      <h1 class="awakening-headline reveal-up">
+        Your wisdom has been<br><em>preserved forever.</em>
+      </h1>
+      <p class="awakening-body reveal-up">
+        A Digital Wisdom Twin has been created from your life experiences.
+        Future generations can now consult your knowledge, learn from your decisions,
+        and carry your light forward.
+      </p>
+
+      <div class="awakening-stats reveal-up">
+        <div class="stat-item">
+          <span class="stat-number" id="stat-memories">7</span>
+          <span class="stat-label">Memories</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">7</span>
+          <span class="stat-label">Stars Mapped</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">∞</span>
+          <span class="stat-label">Years Preserved</span>
+        </div>
+      </div>
+
+      <button class="btn-primary reveal-up" id="btn-meet-twin">
+        Meet Your Digital Twin
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M4 9h10M10 5l4 4-4 4" stroke="#F5C842" stroke-width="1.2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 6: DIGITAL TWIN CHAT ════════════════════════════ -->
+  <div class="screen" id="screen-chat">
+    <div class="chat-layout">
+
+      <!-- Sidebar -->
+      <div class="chat-sidebar">
+        <div class="sidebar-logo">
+          <h3>LastingLight</h3>
+          <span>Digital Twin Interface</span>
+        </div>
+        <div class="sidebar-twin">
+          <div class="twin-orb"></div>
+          <div class="twin-name" id="twin-name-sidebar">Your Legacy Twin</div>
+          <div class="twin-status">
+            <div class="status-dot"></div>Active · Always
+          </div>
+        </div>
+        <div class="sidebar-memories">
+          <div class="sidebar-section-label">Wisdom Sources</div>
+          <div id="memory-chips"></div>
+        </div>
+      </div>
+
+      <!-- Main Chat -->
+      <div class="chat-main">
+        <div class="chat-topbar">
+          <div class="chat-topbar-title">Conversation with Your Legacy Twin</div>
+          <div class="chat-topbar-meta">SECURE · PRIVATE · ETERNAL</div>
+        </div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-inputbar">
+          <input class="chat-input" id="chat-input" type="text"
+            placeholder="Ask your twin anything…" autocomplete="off" />
+          <button class="chat-send" id="chat-send" aria-label="Send">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M3 9h12M11 5l4 4-4 4" stroke="#F5C842" stroke-width="1.2"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
